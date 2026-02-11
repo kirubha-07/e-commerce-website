@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Order Detail{% endblock %}
+{% block content %}
+<h3>Order #{{ order['id'] }}</h3>
+<p>Customer: {{ order['customer_name'] }} — {{ order['customer_email'] }}</p>
+<p>Address: {{ order['customer_address'] }}</p>
+<p>Date: {{ order['date'] }} | Status: {{ order['status'] }}</p>
+<h5>Items</h5>
+<ul>
+  {% for i in items %}
+    <li>{{ i['name'] }} x {{ i['quantity'] }} — ₹{{ '%.2f'|format(i['subtotal']) }}</li>
+  {% endfor %}
+</ul>
+<p class="fw-bold">Total: ₹{{ '%.2f'|format(order['total']) }}</p>
+{% endblock %}

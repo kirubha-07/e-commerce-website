@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - My Shop{% endblock %}
+{% block content %}
+<h3>Checkout</h3>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <textarea name="address" class="form-control" required></textarea>
+  </div>
+  <h5>Order Summary</h5>
+  <ul>
+    {% for item in cart_items %}
+      <li>{{ item['product']['name'] }} x {{ item['quantity'] }} — ₹{{ '%.2f'|format(item['subtotal']) }}</li>
+    {% endfor %}
+  </ul>
+  <p class="fw-bold">Total: ₹{{ '%.2f'|format(total) }}</p>
+  <button class="btn btn-primary" type="submit">Place Order (Simulate Payment)</button>
+</form>
+{% endblock %}

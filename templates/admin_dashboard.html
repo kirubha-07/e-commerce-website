@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+<p>Total Orders: {{ total_orders }} | Total Revenue: ₹{{ '%.2f'|format(total_revenue) }} | Products: {{ total_products }}</p>
+<a class="btn btn-success mb-3" href="{{ url_for('admin_add_product') }}">Add Product</a>
+<table class="table">
+  <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p['id'] }}</td>
+      <td>{{ p['name'] }}</td>
+      <td>₹{{ '%.2f'|format(p['price']) }}</td>
+      <td>{{ p['stock'] }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('admin_edit_product', id=p['id']) }}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{{ url_for('admin_delete_product', id=p['id']) }}" onclick="return confirm('Delete?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-secondary" href="{{ url_for('admin_orders') }}">View Orders</a>
+<a class="btn btn-outline-dark" href="{{ url_for('admin_logout') }}">Logout</a>
+{% endblock %}

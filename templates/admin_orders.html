@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h3>Orders</h3>
+<table class="table">
+  <thead><tr><th>ID</th><th>Customer</th><th>Total</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o['id'] }}</td>
+      <td>{{ o['customer_name'] }}</td>
+      <td>₹{{ '%.2f'|format(o['total']) }}</td>
+      <td>{{ o['date'] }}</td>
+      <td>{{ o['status'] }}</td>
+      <td><a class="btn btn-sm btn-primary" href="{{ url_for('admin_order_detail', order_id=o['id']) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

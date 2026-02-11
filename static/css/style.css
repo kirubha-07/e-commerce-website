@@ -1,0 +1,309 @@
+:root{
+  --lux-primary: #6a4fff;    
+  --lux-accent:  #ff7a59;    
+  --lux-muted:   #6b7280;    
+  --lux-bg:      #f6f7fb;    
+  --lux-card:    #ffffff;   
+  --glass:       rgba(255,255,255,0.6);
+  --radius:      14px;
+  --shadow-soft: 0 8px 20px rgba(20,20,50,0.06);
+  --shadow-deep: 0 20px 50px rgba(12,12,40,0.14);
+  --shadow-inset: inset 0 -6px 18px rgba(10,10,30,0.03);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Poppins', Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #ffffff 0%, var(--lux-bg) 100%);
+  color:#111827;
+}
+
+/* NAVBAR */
+.navbar{
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(10,10,30,0.04);
+  box-shadow: var(--shadow-soft);
+}
+.navbar .navbar-brand { color: var(--lux-primary); font-size:1.05rem; }
+.navbar .nav-link { color: #374151; margin-left:10px; }
+.navbar .nav-link:hover { color: var(--lux-primary); }
+
+/* HERO */
+.hero{
+  background: linear-gradient(90deg, rgba(106,79,255,0.06), rgba(255,122,89,0.03));
+  padding:28px;
+  border-radius: var(--radius);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+  box-shadow: var(--shadow-soft);
+}
+.hero h1{ margin:0; color:var(--lux-primary); font-weight:700; font-size:1.4rem; }
+.hero p{ margin:6px 0 0; color:var(--lux-muted); }
+
+/* ---------- Side Panel (Luxora) ---------- */
+.side-panel {
+  background: linear-gradient(180deg, rgba(43,22,82,0.98), rgba(36,18,71,0.98)); /* deep purple */
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(12,12,40,0.18);
+  color: #ffffff;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* category list */
+.categories-list {
+  margin: 0;
+  padding: 0;
+}
+.categories-list li { list-style: none; margin-bottom:6px; }
+
+.category-link {
+  display: block;
+  padding: 10px 12px;
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background .12s ease, transform .12s ease, color .12s ease;
+  font-weight: 500;
+  letter-spacing: .2px;
+  background: transparent;
+}
+.category-link:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateX(6px);
+  color: var(--lux-accent);
+}
+.category-link.active {
+  background: linear-gradient(90deg, rgba(106,79,255,0.16), rgba(255,122,89,0.06));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(14,10,40,0.14);
+}
+
+/* promo card */
+.promo-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  border-radius: 12px;
+  margin-top: 10px;
+  box-shadow: inset 0 -6px 18px rgba(10,10,30,0.03);
+}
+
+/* promo logo image */
+.promo-logo {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  margin: 6px auto 0;
+  filter: drop-shadow(0 8px 18px rgba(106,79,255,0.12));
+}
+
+/* promo text */
+.promo-text {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.92rem;
+}
+
+/* small-screen tweaks */
+@media (max-width: 767px) {
+  .side-panel { margin-bottom: 14px; padding: 14px; }
+  .category-link { padding: 8px 10px; }
+  .promo-logo { width: 100px; }
+}
+
+/* SEARCH */
+.form-control {
+  border-radius: 10px;
+  border: 1px solid rgba(15,23,42,0.06);
+  padding: 10px 12px;
+}
+.btn-outline-primary {
+  border-radius: 10px;
+  border-color: rgba(106,79,255,0.18);
+  color: var(--lux-primary);
+}
+
+/* PRODUCT CARDS */
+.card{
+  border:0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--lux-card), #fbfbff);
+  transition: transform .16s ease, box-shadow .16s ease;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.card:hover{
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-deep);
+}
+.card-img-top{
+  height:220px;
+  width:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* CARD BODY */
+.card-body { padding: 16px; }
+.card-title{ font-weight:600; font-size:1rem; margin-bottom:6px; }
+.card-text{ color:var(--lux-muted); font-size:0.92rem; min-height:44px; }
+
+/* PRICE + ACTIONS */
+.price { font-weight:700; color: var(--lux-primary); font-size:1.05rem; }
+.btn-primary{
+  background: linear-gradient(180deg, var(--lux-primary), #5a3df0);
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 10px 28px rgba(106,79,255,0.12);
+}
+.btn-outline-secondary{
+  border-radius:10px;
+}
+
+/* CART TABLE */
+.table th, .table td{ vertical-align: middle; }
+.table .btn{ border-radius:8px; }
+
+/* ADMIN */
+.btn-sm{ border-radius:8px; }
+
+/* FOOTER */
+.site-footer{
+  margin-top:36px;
+  padding:20px 0;
+  color:var(--lux-muted);
+  text-align:center;
+}
+
+/* subtle floating badge for cart count */
+.cart-badge{
+  background: linear-gradient(90deg, var(--lux-accent), #ff8f6a);
+  color:white;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:0.78rem;
+  box-shadow: 0 6px 20px rgba(255,122,89,0.16);
+}
+
+/* small product label */
+.p-label{
+  background: rgba(106,79,255,0.08);
+  color: var(--lux-primary);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size:0.78rem;
+  display:inline-block;
+  margin-bottom:8px;
+}
+
+/* ---------- Page background + content panel ---------- */
+
+/* subtle full-page gradient for Luxora */
+body {
+  /* layered gradients for depth: soft purple -> warm coral */
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(106,79,255,0.06), transparent 12%),
+              radial-gradient(1000px 500px at 90% 90%, rgba(255,122,89,0.04), transparent 12%),
+              linear-gradient(180deg, #ffffff 0%, var(--lux-bg) 100%);
+  min-height: 100vh;
+}
+
+/* central content panel that contrasts with the background */
+.content-wrap {
+  background: rgba(255,255,255,0.85);   /* slightly translucent card */
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(12,12,40,0.08);
+  border: 1px solid rgba(13,17,26,0.03);
+}
+
+/* if you want stronger contrast (darker panel), uncomment
+.content-wrap {
+  background: linear-gradient(180deg, #ffffff, #fbfbff);
+}
+*/
+
+/* make sure on small screens the panel looks good */
+@media (max-width: 767px) {
+  .content-wrap {
+    padding: 14px;
+    border-radius: 12px;
+    margin: 0 8px;
+  }
+}
+
+/* ---------- Sticky side panel (keeps visible while scrolling) ---------- */
+
+/* height of your navbar (adjust if your navbar height differs) */
+:root {
+  --lux-nav-height: 72px;
+  --side-panel-top-offset: calc(var(--lux-nav-height) + 14px);
+}
+
+/* Apply sticky behavior on medium+ screens */
+@media (min-width: 768px) {
+  .side-panel {
+    position: -webkit-sticky; /* for Safari */
+    position: sticky;
+    top: var(--side-panel-top-offset);
+    align-self: flex-start;   /* keep the panel's top aligned inside the row */
+    z-index: 40;              /* keep in front of cards when overlapping */
+  }
+
+  /* ensure the main content doesn't collapse under the sticky element vertically */
+  .row.align-items-start { align-items: flex-start; }
+}
+
+/* keep normal (non-sticky) behavior on small screens */
+@media (max-width: 767px) {
+  .side-panel { position: relative; top: auto; z-index: auto; }
+}
+
+/* ---------- Luxora Text Brand ---------- */
+.luxora-text {
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 1.5rem;
+  background: linear-gradient(90deg, var(--lux-primary), var(--lux-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.luxora-text:hover {
+  opacity: 0.85;
+}
+
+/* ---------- Luxora text logo inside side panel ---------- */
+.luxora-side-title {
+  font-weight: 700;
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, var(--lux-primary), var(--lux-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0;
+}
+
+/* optional: remove any extra spacing left by old image */
+.promo-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  border-radius: 12px;
+  box-shadow: inset 0 -6px 18px rgba(10,10,30,0.03);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+
+/* responsive */
+@media (max-width:767px){
+  .hero{ flex-direction:column; gap:12px; text-align:center; padding:18px; }
+  .card-img-top{ height:180px; }
+}
+

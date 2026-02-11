@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ product['name'] }} - My Shop{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    {% if product['image'] %}
+      <img src="{{ url_for('static', filename='uploads/' ~ product['image']) }}" class="img-fluid">
+    {% else %}
+      <img src="https://via.placeholder.com/600x400?text=No+Image" class="img-fluid">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h2>{{ product['name'] }}</h2>
+    <p>{{ product['description'] }}</p>
+    <p class="fw-bold">Price: ₹{{ '%.2f'|format(product['price']) }}</p>
+    <p>Stock: {{ product['stock'] }}</p>
+    <a class="btn btn-primary" href="{{ url_for('add_to_cart', id=product['id']) }}">Add to Cart</a>
+  </div>
+</div>
+{% endblock %}
